@@ -10,3 +10,7 @@ results/
 
 # Raw tyre test data (TTC licence: DO NOT SHARE)
 data/ttc/
+
+
+# Generated when the package is installed
+*.egg-info/
