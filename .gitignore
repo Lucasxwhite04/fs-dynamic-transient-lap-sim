@@ -1,0 +1,12 @@
+# Virtual enviroment
+.venv/
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# Simulation outputs
+results/
+
+# Raw tyre test data (TTC licence: DO NOT SHARE)
+data/ttc/
