@@ -1,0 +1,89 @@
+{
+    "name": "IFR02",
+
+    "mass_kg": 250,
+    "driver_mass_kg": 75,
+    "cg_to_front_axle_m": 0.75,
+    "cg_height_m": 0.3,
+    "yaw_inertia_kgm2": 110,
+
+    "wheelbase_m": 1.535,
+    "track_f_m": 1.25,
+    "track_r_m": 1.24,
+
+    "cl": 0.181,
+    "cd": 0.625,
+    "frontal_area_m2": 1.0,
+    "cop_to_front_axle_m": 0.75,
+
+    "tyre_radius_f_m": 0.2032,
+    "tyre_radius_r_m": 0.2032,
+    "tyre_width_f_m": 0.2,
+    "tyre_width_r_m": 0.2,
+    "tyre_file": "../components/tyres/pacejka_params.json",
+
+    "static_camber_f_deg": 1.5,
+    "static_camber_r_deg": 0.0,
+    "static_toe_f_deg": 0.0,
+    "static_toe_r_deg": 0.0,
+
+    "k_spring_f_n_per_m": 28020.3,
+    "k_spring_r_n_per_m": 28020.3,
+    "k_arb_f_nm_per_rad": 6250,
+    "k_arb_r_nm_per_rad": 4690,
+    "motion_ratio_f": 0.9234,
+    "motion_ratio_r": 0.9157,
+
+    "engine_file": "../components/engines/ninja400.json",
+    "final_drive": 2.6666667,
+    "driveline_efficiency": 0.8,
+    "inertia_engine_kgm2": 0.005,
+    "inertia_drivetrain_kgm2": 0.02,
+    "inertia_wheel_kgm2": 0.045,
+    "c_rolling_resistance": 0.015,
+    "shift_time_s": 0.05,
+    "diff_type": "lsd",
+    "torque_bias_ratio": 3.0,
+    "brake_bias": 0.65,
+
+    "kinematics": {
+        "FL": {
+            "lwfp": [0.1820, 0.2557, 0.110],
+            "lwrp": [-0.180, 0.2939, 0.1246],
+            "lwop": [0.0089, 0.5674, 0.1328],
+            "uwfp": [0.1250, 0.2851, 0.2620],
+            "uwrp": [-0.1800, 0.3172, 0.2684],
+            "uwop": [-0.0159, 0.5474, 0.3129],
+            "itrj": [0.0800, 0.2500, 0.1971],
+            "otrj": [0.0759, 0.5645, 0.2333],
+            "prwb": [0.0073, 0.5259, 0.1589],
+            "prre": [-0.0149, 0.3145, 0.3734],
+            "R_ax": [0.0131, 0.2733, 0.331],
+            "R_ax2": [0.0261, 0.2747, 0.331],
+            "dmre": [-0.0131, 0.3316, 0.3873],
+            "dmbp": [-0.0253, 0.21496, 0.51855],
+            "wheelCentre": [0, 0.6253, 0.2032],
+            "wheelPlane": [0, 0.5253, 0.2032],
+            "contactPatch": [0, 0.6253, 0]
+        },
+        "RL": {
+            "lwfp": [-1.382, 0.3055, 0.123],
+            "lwrp": [-1.7, 0.2664, 0.1096],
+            "lwop": [-1.5245, 0.5524, 0.1356],
+            "uwfp": [-1.407, 0.3155, 0.253],
+            "uwrp": [-1.7, 0.2795, 0.253],
+            "uwop": [-1.525, 0.5396, 0.3128],
+            "itrj": [-1.7, 0.2703, 0.138],
+            "otrj": [-1.627, 0.54, 0.171],
+            "prwb": [-1.5259, 0.5104, 0.1618],
+            "prre": [-1.4751, 0.3024, 0.4051],
+            "R_ax": [-1.4514, 0.2696, 0.372],
+            "R_ax2": [-1.4805, 0.2624, 0.372],
+            "dmre": [-1.4629, 0.2533, 0.4372],
+            "dmbp": [-1.4210, 0.0856, 0.4041],
+            "wheelCentre": [-1.535, 0.6204, 0.2032],
+            "wheelPlane": [-1.535, 0.5204, 0.2032],
+            "contactPatch": [-1.535, 0.6204, 0]
+        }
+    }
+}
