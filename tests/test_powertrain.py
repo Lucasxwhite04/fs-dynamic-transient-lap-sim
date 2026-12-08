@@ -3,7 +3,7 @@ from dataclasses import replace
 
 import pytest
 
-from lapsim.powertrain.differential import max_drive_force
+from lapsim.powertrain.differential import max_drive_force, tbr_from_locking
 from lapsim.powertrain.gearbox import Powertrain
 
 # Made-up but plausible single-cylinder-ish engine for testing only
@@ -109,6 +109,31 @@ def test_lsd_with_similar_grip_acts_locked():
     assert max_drive_force(1000.0, 600.0, "lsd", tbr=3.0) == 1600.0
 
 
+def test_spool_same_as_locked():
+    assert max_drive_force(1000.0, 200.0, "spool") == 1200.0
+
+
+def test_tbr_one_acts_open():
+    assert max_drive_force(1000.0, 200.0, "lsd", tbr=1.0) == 400.0
+
+
 def test_unknown_diff_rejected():
     with pytest.raises(ValueError):
-        max_drive_force(1000.0, 600.0, "spool")
+        max_drive_force(1000.0, 600.0, "torsen")
+
+
+@pytest.mark.parametrize(
+    "left, right, tbr",
+    [(-1.0, 600.0, 3.0), (1000.0, -1.0, 3.0), (1000.0, 600.0, 0.5)],
+)
+def test_bad_diff_inputs_rejected(left, right, tbr):
+    with pytest.raises(ValueError):
+        max_drive_force(left, right, "lsd", tbr=tbr)
+
+
+@pytest.mark.parametrize(
+    "locking, tbr",
+    [(0.0, 1.0), (0.5, 3.0), (0.6, 4.0)],
+)
+def test_tbr_from_locking(locking, tbr):
+    assert tbr_from_locking(locking) == pytest.approx(tbr)

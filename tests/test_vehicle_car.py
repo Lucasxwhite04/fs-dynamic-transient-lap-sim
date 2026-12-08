@@ -80,4 +80,4 @@ def test_ninja400_matches_original_qss(car, speed, force, gear):
 
 def test_unknown_diff_type_rejected(car):
     with pytest.raises(ValueError):
-        dataclasses.replace(car, diff_type="spool")
+        dataclasses.replace(car, diff_type="torsen")
