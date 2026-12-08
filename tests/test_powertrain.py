@@ -1,4 +1,5 @@
 import math
+from dataclasses import replace
 
 import pytest
 
@@ -24,11 +25,11 @@ R = 0.2032
     "speed, min_gear, force, gear",
     [
         (0.0, 1, 4650.59, 1),    # launch
-        (3.0, 1, 3893.65, 1),
+        (3.0, 1, 4650.59, 1),    # still slipping: 4229 rpm < launch 6000
         (5.0, 3, 2144.48, 3),    # min_gear respected
         (12.0, 1, 2578.06, 3),
         (18.0, 1, 1729.89, 5),
-        (40.0, 1, 0.0, 1),       # above rev limit in every gear
+        (40.0, 1, 0.0, 5),       # above rev limit: on the limiter in top
     ],
 )
 def test_matches_original_tractive_force(speed, min_gear, force, gear):
@@ -48,7 +49,7 @@ def test_launch_uses_launch_rpm():
 
 
 def test_clutch_limit_caps_launch_torque():
-    limited = Powertrain(**{**PT.__dict__, "clutch_torque_limit": 30.0})
+    limited = replace(PT, clutch_torque_limit=30.0)
     assert limited.drive(0.5, R).engine_torque == 30.0
 
 
@@ -58,8 +59,35 @@ def test_force_equals_torque_times_ratio():
     assert s.force == pytest.approx(s.engine_torque * ratio * 0.9 / R)
 
 
-def test_no_usable_gear_gives_nan_rpm():
-    assert math.isnan(PT.drive(40.0, R).engine_rpm)
+def test_above_top_speed_sits_on_limiter():
+    state = PT.drive(40.0, R)
+    assert (state.force, state.gear, state.engine_rpm) == (0.0, 5, 11500)
+
+
+def test_launch_hands_over_without_a_jump():
+    # first-gear speed where the engine reaches launch_rpm
+    v_lock = 6000 / 30.0 * 2 * math.pi / 60 * R
+    below = PT.drive(v_lock - 1e-6, R).force
+    above = PT.drive(v_lock + 1e-6, R).force
+    assert above == pytest.approx(below, rel=1e-4)
+
+
+def test_equivalent_mass():
+    pt = replace(PT, engine_inertia=0.005)
+    assert pt.equivalent_mass(1, R) == pytest.approx(0.005 * 30.0**2 / R**2)
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        {"rpms": (3000, 7000, 5000, 9000, 11000)},   # not increasing
+        {"ratios": (30.0, 32.0, 17.0, 14.0, 12.0)},  # 2nd longer than 1st
+        {"launch_rpm": 2000},                        # below rpm_min
+    ],
+)
+def test_bad_inputs_rejected(change):
+    with pytest.raises(ValueError):
+        replace(PT, **change)
 
 
 def test_mismatched_torque_curve_rejected():
