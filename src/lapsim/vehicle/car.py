@@ -137,6 +137,9 @@ class Car:
 
         engine_path = path.parent / data.pop("engine_file")
         data["powertrain"] = Powertrain.from_engine_json(
-            engine_path, data["final_drive"], data["driveline_efficiency"]
+        engine_path,
+        data["final_drive"],
+        data["driveline_efficiency"],
+        engine_inertia=data["inertia_engine_kgm2"],
         )
         return cls(**data)
